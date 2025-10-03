@@ -1,0 +1,93 @@
+<header class="hero" [style.background-image]="'url(' + bannerUrl + ')'">
+  <div class="hero-content">
+    <h1>{{ tituloPrincipal }}</h1>
+    <p class="slogan">{{ slogan }}</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="section">
+    <h2>O que é LoRaWAN?</h2>
+    <div class="content-block">
+      <div class="text-explanation">
+        <p>
+          O **LoRaWAN (Long Range Wide Area Network)** é um protocolo de rede de comunicação sem fio projetado para conectar dispositivos IoT operados por bateria a longas distâncias, usando uma baixa taxa de bits. Ele é a camada de comunicação que opera sobre a tecnologia de rádio **LoRa** (Long Range), que utiliza um método de modulação de espectro patenteado para atingir seu alcance excepcional.
+        </p>
+        <h3><i class="fas fa-lightbulb"></i> Analogia para Entendimento:</h3>
+        <p class="analogy">
+          Pense no LoRaWAN como um **carteiro maratonista**. Ele só entrega mensagens muito pequenas (os dados do sensor), mas consegue correr por quilômetros com uma única bateria (o baixo consumo) e, como não precisa parar para "gritar" informações complexas, ele faz isso de forma muito eficiente e segura. O **Gateway** é o Centro de Distribuição, que recebe as cartas do carteiro e as envia para o destinatário final (o servidor de aplicação) via internet de alta velocidade.
+        </p>
+      </div>
+      <div class="diagram-illustration">
+        <h3>Arquitetura LoRaWAN</h3>
+        <img src="assets/img/lorawan-diagram.png" alt="Diagrama de Arquitetura LoRaWAN" />
+        <p class="caption">Topologia Estrela: dispositivos (End-Nodes) se comunicam com o Gateway, que centraliza a conexão com a Nuvem (Servidor de Rede).</p>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section class="section ficha-tecnica">
+    <h2>Ficha Técnica: Características-Chave</h2>
+    <div class="caracteristicas-grid">
+      <div class="card" *ngFor="let item of caracteristicas">
+        <i class="fas" [ngClass]="item.icon"></i>
+        <h3>{{ item.nome }}</h3>
+        <p>{{ item.valor }}</p>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section class="section casos-sucesso">
+    <h2>Casos de Sucesso: Onde o LoRaWAN Brilha</h2>
+    <div class="casos-grid">
+      <div class="caso-item" *ngFor="let caso of casosDeSucesso">
+        <div class="caso-midia">
+          <img [src]="caso.midiaUrl" [alt]="caso.alt">
+        </div>
+        <div class="caso-content">
+          <h3>{{ caso.titulo }}</h3>
+          <p>{{ caso.descricao }}</p>
+          <span class="tag">Long Range + Bateria</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section class="section alerta">
+    <h2><i class="fas fa-exclamation-triangle"></i> Alerta de Incompatibilidade</h2>
+    <div class="alerta-content">
+      <p>O LoRaWAN é otimizado para **pequenos pacotes de dados** e **longa duração da bateria**. Ele é totalmente inadequado para cenários que exigem transmissão de dados em tempo real ou alto volume.</p>
+      
+      <div class="cenarios">
+        <h3>Cenário 1: Câmeras de Vigilância ao Vivo</h3>
+        <p><strong>Por quê?</strong> Uma câmera de vídeo exige uma largura de banda (taxa de dados) de vários megabits por segundo (Mbps) para transmitir a imagem em tempo real. O LoRaWAN opera em kilobits por segundo (kbps). Tentar transmitir vídeo por LoRaWAN é inviável; você precisaria de **Wi-Fi** ou **4G/5G**.</p>
+        
+        <h3>Cenário 2: Controle de Máquinas em Tempo Real (Baixa Latência)</h3>
+        <p><strong>Por quê?</strong> O LoRaWAN não é otimizado para baixa latência (tempo de resposta rápido). Ele prioriza o alcance e a economia de energia, o que significa que o tempo de entrega de uma mensagem pode ser alto (alguns segundos). Para controlar robôs, drones ou máquinas industriais que exigem respostas imediatas, protocolos como **Wi-Fi 5Ghz** ou **Ethernet Industrial** são a escolha correta.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section class="section video-acao">
+    <h2><i class="fas fa-video"></i> Veja o LoRaWAN em Ação</h2>
+    <div class="video-container">
+      <iframe 
+        [src]="videoUrl | safeUrl" 
+        frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen>
+      </iframe>
+    </div>
+    <p class="caption">Vídeo explicativo sobre a tecnologia **LoRa** e a arquitetura do protocolo **LoRaWAN** em aplicações IoT.</p>
+  </section>
+
+</main>
